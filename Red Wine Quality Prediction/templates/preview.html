@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Preview Data</title>
+    <style>
+        body { background-image: url('/static/images/bg_preview.jpg'); background-size: cover; color: white; text-align: center; }
+        table { background: white; color: black; margin: auto; }
+    </style>
+</head>
+<body>
+    <h1>Preview Data</h1>
+    {{ data|safe }}
+    <form method="POST" action="/preview">
+        <button type="submit">Train Data</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Performance Metrics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background-image: url('/static/images/bg_performance.jpg');
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+        table {
+            margin: 20px auto;
+            background: white;
+            color: black;
+            width: 80%;
+            border-collapse: collapse;
+            box-shadow: 2px 2px 5px gray;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .cm-container {
+            margin: 20px;
+        }
+        .cm-container img {
+            max-width: 80%;
+            margin: 20px auto;
+            display: block;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Model Performance Metrics</h1>
+
+    <!-- Accuracy Section -->
+    <h2>Accuracy</h2>
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+        </tr>
+        <tr>
+            <td>Random Forest</td>
+            <td>{{ rf_accuracy * 100 }}%</td>
+        </tr>
+        <tr>
+            <td>SVM</td>
+            <td>{{ svm_accuracy * 100 }}%</td>
+        </tr>
+    </table>
+
+    <!-- Classification Report -->
+    <h2>Classification Report</h2>
+    <h3>Random Forest</h3>
+    <table>
+        <tr>
+            <th>Class</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Support</th>
+        </tr>
+        {% for label, metrics in rf_report.items() if label.isdigit() %}
+        <tr>
+            <td>{{ label }}</td>
+            <td>{{ metrics['precision']|round(2) }}</td>
+            <td>{{ metrics['recall']|round(2) }}</td>
+            <td>{{ metrics['f1-score']|round(2) }}</td>
+            <td>{{ metrics['support'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>SVM</h3>
+    <table>
+        <tr>
+            <th>Class</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Support</th>
+        </tr>
+        {% for label, metrics in svm_report.items() if label.isdigit() %}
+        <tr>
+            <td>{{ label }}</td>
+            <td>{{ metrics['precision']|round(2) }}</td>
+            <td>{{ metrics['recall']|round(2) }}</td>
+            <td>{{ metrics['f1-score']|round(2) }}</td>
+            <td>{{ metrics['support'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Confusion Matrix Graphs -->
+    <h2>Confusion Matrices</h2>
+    <div class="cm-container">
+        <h3>Random Forest</h3>
+        <img src="{{ rf_cm_path }}" alt="Random Forest Confusion Matrix">
+    </div>
+    <div class="cm-container">
+        <h3>SVM</h3>
+        <img src="{{ svm_cm_path }}" alt="SVM Confusion Matrix">
+    </div>
+
+    <a href="/">Logout</a>
+</body>
+</html>

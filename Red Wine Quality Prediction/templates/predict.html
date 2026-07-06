@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Prediction</title>
+    <style>
+        body { 
+            background-image: url('/static/images/bg_predict.jpg'); 
+            background-size: cover; 
+            color: white; 
+            text-align: center; 
+        }
+        .results { margin-top: 20px; }
+        .button-container { margin-top: 30px; }
+        button { 
+            padding: 10px 20px; 
+            background-color: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+        }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Make a Prediction</h1>
+    <form method="POST" action="/predict">
+        <label>Fixed Acidity:</label>
+        <input type="text" name="fixed_acidity" required><br><br>
+
+        <label>Volatile Acidity:</label>
+        <input type="text" name="volatile_acidity" required><br><br>
+
+        <label>Citric Acid:</label>
+        <input type="text" name="citric_acid" required><br><br>
+
+        <label>Residual Sugar:</label>
+        <input type="text" name="residual_sugar" required><br><br>
+
+        <label>Chlorides:</label>
+        <input type="text" name="chlorides" required><br><br>
+
+        <label>Free Sulfur Dioxide:</label>
+        <input type="text" name="free_sulfur_dioxide" required><br><br>
+
+        <label>Total Sulfur Dioxide:</label>
+        <input type="text" name="total_sulfur_dioxide" required><br><br>
+
+        <label>Density:</label>
+        <input type="text" name="density" required><br><br>
+
+        <label>pH:</label>
+        <input type="text" name="pH" required><br><br>
+
+        <label>Sulphates:</label>
+        <input type="text" name="sulphates" required><br><br>
+
+        <label>Alcohol:</label>
+        <input type="text" name="alcohol" required><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <div class="results">
+    <h2>Prediction Results:</h2>
+    {% if prediction['Dataset Quality'] %}
+        <p><strong>Dataset Quality:</strong> {{ prediction['Dataset Quality'] }}</p>
+    {% endif %}
+    <p><strong>Random Forest:</strong> {{ prediction['Random Forest']['Prediction'] }} - {{ prediction['Random Forest']['Description'] }}</p>
+    <p><strong>SVM:</strong> {{ prediction['SVM']['Prediction'] }} - {{ prediction['SVM']['Description'] }}</p>
+    </div>
+    <div class="button-container">
+        <form method="GET" action="/performance">
+            <button type="submit">Performance Analysis</button>
+        </form>
+    </div>
+    {% endif %}
+</body>
+</html>
